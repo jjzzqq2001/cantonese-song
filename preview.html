@@ -1,0 +1,2244 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>月半小夜曲｜粵語學唱</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family:
+            "Noto Sans TC",
+            "Microsoft JhengHei",
+            "PingFang TC",
+            Arial,
+            sans-serif;
+
+        background:
+            radial-gradient(circle at top, #26345f 0%, #11182d 45%, #090d19 100%);
+
+        color: #ffffff;
+        min-height: 100vh;
+    }
+
+    .container {
+        width: min(1000px, 94%);
+        margin: auto;
+        padding: 45px 0 70px;
+    }
+
+    /* =========================
+       HEADER
+    ========================= */
+
+    header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .moon {
+        font-size: 48px;
+        margin-bottom: 10px;
+    }
+
+    h1 {
+        font-size: clamp(32px, 6vw, 56px);
+        margin: 0;
+        font-weight: 700;
+        letter-spacing: 5px;
+    }
+
+    .roman-title {
+        margin-top: 12px;
+        font-size: 20px;
+        color: #bfc8ed;
+        letter-spacing: 2px;
+    }
+
+    .subtitle {
+        margin-top: 8px;
+        color: #929cc2;
+        font-size: 14px;
+    }
+
+    /* =========================
+       CONTROL
+    ========================= */
+
+    .control-panel {
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 18px;
+
+        padding: 18px 22px;
+        margin-bottom: 30px;
+
+        backdrop-filter: blur(12px);
+
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .control-panel label {
+        color: #cbd2f1;
+        font-size: 14px;
+    }
+
+    select,
+    input[type="range"] {
+        cursor: pointer;
+    }
+
+    select {
+        background: #202a4c;
+        color: white;
+        border: 1px solid #4d5b91;
+        border-radius: 8px;
+        padding: 8px 12px;
+    }
+
+    .speed-value {
+        min-width: 40px;
+        text-align: center;
+        color: #ffd978;
+        font-weight: bold;
+    }
+
+    /* =========================
+       SONG
+    ========================= */
+
+    .song {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .line {
+        position: relative;
+
+        padding: 24px 26px;
+
+        border-radius: 18px;
+
+        background:
+            linear-gradient(
+                135deg,
+                rgba(255,255,255,0.09),
+                rgba(255,255,255,0.035)
+            );
+
+        border: 1px solid rgba(255,255,255,0.10);
+
+        transition: 0.25s;
+    }
+
+    .line:hover {
+        transform: translateY(-2px);
+
+        border-color: rgba(255,217,120,0.4);
+
+        background:
+            linear-gradient(
+                135deg,
+                rgba(255,255,255,0.13),
+                rgba(255,255,255,0.05)
+            );
+    }
+
+    /* =========================
+       CHINESE
+    ========================= */
+
+    .chinese-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .chinese {
+        font-size: clamp(25px, 4vw, 36px);
+        line-height: 1.6;
+
+        color: #ffffff;
+
+        letter-spacing: 2px;
+
+        flex: 1;
+    }
+
+    /* =========================
+       BUTTON
+    ========================= */
+
+    .speak-line {
+        flex-shrink: 0;
+
+        width: 45px;
+        height: 45px;
+
+        border: none;
+        border-radius: 50%;
+
+        background: #f1c75b;
+
+        color: #171b2d;
+
+        font-size: 20px;
+
+        cursor: pointer;
+
+        box-shadow: 0 5px 18px rgba(0,0,0,0.25);
+
+        transition: 0.2s;
+    }
+
+    .speak-line:hover {
+        transform: scale(1.08);
+        background: #ffe28a;
+    }
+
+    .speak-line:active {
+        transform: scale(0.95);
+    }
+
+    /* =========================
+       JYUTPING
+    ========================= */
+
+    .jyutping {
+        margin-top: 10px;
+
+        display: flex;
+        flex-wrap: wrap;
+
+        gap: 7px;
+
+        align-items: center;
+    }
+
+    .syllable {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 5px 7px;
+
+        border-radius: 7px;
+
+        color: #aeb8e5;
+
+        font-size: 15px;
+
+        cursor: pointer;
+
+        transition: 0.2s;
+    }
+
+    .syllable:hover {
+        background: rgba(241,199,91,0.15);
+
+        color: #ffe08a;
+
+        transform: translateY(-1px);
+    }
+
+    .syllable:active {
+        background: rgba(241,199,91,0.3);
+    }
+
+    .separator {
+        color: #596386;
+        margin: 0 4px;
+    }
+
+    /* =========================
+       ACTIVE
+    ========================= */
+
+    .line.active {
+        border-color: #f1c75b;
+
+        box-shadow:
+            0 0 0 1px rgba(241,199,91,0.2),
+            0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .line.active .chinese {
+        color: #ffe08a;
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+        text-align: center;
+
+        margin-top: 45px;
+
+        color: #6f789b;
+
+        font-size: 13px;
+    }
+
+    /* =========================
+       MOBILE
+    ========================= */
+
+    @media (max-width: 600px) {
+
+        .container {
+            padding-top: 25px;
+        }
+
+        .line {
+            padding: 18px;
+        }
+
+        .chinese {
+            font-size: 25px;
+        }
+
+        .speak-line {
+            width: 40px;
+            height: 40px;
+            font-size: 18px;
+        }
+
+        .jyutping {
+            gap: 3px;
+        }
+
+        .syllable {
+            font-size: 14px;
+            padding: 4px 5px;
+        }
+    }
+</style>
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <header>
+
+        <div class="moon">🌙</div>
+
+        <h1>月半小夜曲</h1>
+
+        <div class="roman-title">
+            jyut6 bun3 siu2 je6 kuk1
+        </div>
+
+        <div class="subtitle">
+            粵語學唱・Jyutping・Cantonese TTS
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         CONTROL
+    ========================= -->
+
+    <div class="control-panel">
+
+        <label>
+            粵語聲音：
+        </label>
+
+        <select id="voiceSelect">
+            <option>正在搜尋 Cantonese 語音...</option>
+        </select>
+
+
+        <label>
+            語速：
+        </label>
+
+        <input
+            id="speed"
+            type="range"
+            min="0.4"
+            max="1"
+            step="0.05"
+            value="0.65"
+        >
+
+        <span
+            id="speedValue"
+            class="speed-value"
+        >
+            0.65×
+        </span>
+
+    </div>
+
+
+    <!-- =========================
+         SONG
+    ========================= -->
+
+    <main class="song">
+
+
+        <!-- 01 -->
+
+        <div
+            class="line"
+            data-text="仍然倚在失眠夜 望天邊星宿"
+        >
+
+            <div class="chinese-row">
+
+                <div class="chinese">
+                    仍然倚在失眠夜　望天邊星宿
+                </div>
+
+                <button
+                    class="speak-line"
+                    onclick="speakLine(this)"
+                    title="朗讀整句"
+                >
+                    🔊
+                </button>
+
+            </div>
+
+            <div class="jyutping">
+
+                <span class="syllable">jing4</span>
+                <span class="syllable">jin4</span>
+                <span class="syllable">ji2</span>
+                <span class="syllable">zoi6</span>
+                <span class="syllable">sat1</span>
+                <span class="syllable">min4</span>
+                <span class="syllable">je6</span>
+
+                <span class="separator">｜</span>
+
+                <span class="syllable">mong6</span>
+                <span class="syllable">tin1</span>
+                <span class="syllable">bin1</span>
+                <span class="syllable">sing1</span>
+                <span class="syllable">sau3</span>
+
+            </div>
+        </div>
+
+
+        <!-- 02 -->
+
+        <div
+            class="line"
+            data-text="仍然聽見小提琴 如泣似訴在挑逗"
+        >
+
+            <div class="chinese-row">
+
+                <div class="chinese">
+                    仍然聽見小提琴　如泣似訴在挑逗
+                </div>
+
+                <button
+                    class="speak-line"
+                    onclick="speakLine(this)"
+                >
+                    🔊
+                </button>
+
+            </div>
+
+            <div class="jyutping">
+
+                <span class="syllable">jing4</span>
+                <span class="syllable">jin4</span>
+                <span class="syllable">teng1</span>
+                <span class="syllable">gin3</span>
+                <span class="syllable">siu2</span>
+                <span class="syllable">tai4</span>
+                <span class="syllable">kam4</span>
+
+                <span class="separator">｜</span>
+
+                <span class="syllable">jyu4</span>
+                <span class="syllable">jap1</span>
+                <span class="syllable">ci5</span>
+                <span class="syllable">sou3</span>
+                <span class="syllable">zoi6</span>
+                <span class="syllable">tiu1</span>
+                <span class="syllable">dau6</span>
+
+            </div>
+        </div>
+
+
+        <!-- 03 -->
+
+        <div
+            class="line"
+            data-text="為何只剩一彎月 留在我的天空"
+        >
+
+            <div class="chinese-row">
+
+                <div class="chinese">
+                    為何只剩一彎月　留在我的天空
+                </div>
+
+                <button
+                    class="speak-line"
+                    onclick="speakLine(this)"
+                >
+                    🔊
+                </button>
+
+            </div>
+
+            <div class="jyutping">
+
+                <span class="syllable">wai6</span>
+                <span class="syllable">ho4</span>
+                <span class="syllable">zi2</span>
+                <span class="syllable">sing6</span>
+                <span class="syllable">jat1</span>
+                <span class="syllable">wun1</span>
+                <span class="syllable">jyut6</span>
+
+                <span class="separator">｜</span>
+
+                <span class="syllable">lau4</span>
+                <span class="syllable">zoi6</span>
+                <span class="syllable">ngo5</span>
+                <span class="syllable">dik1</span>
+                <span class="syllable">tin1</span>
+                <span class="syllable">hung1</span>
+
+            </div>
+        </div>
+
+
+        <!-- 04 -->
+
+        <div
+            class="line"
+            data-text="這晚以後音訊隔絕"
+        >
+
+            <div class="chinese-row">
+
+                <div class="chinese">
+                    這晚以後音訊隔絕
+                </div>
+
+                <button
+                    class="speak-line"
+                    onclick="speakLine(this)"
+                >
+                    🔊
+                </button>
+
+            </div>
+
+            <div class="jyutping">
+
+                <span class="syllable">ze5</span>
+                <span class="syllable">maan5</span>
+                <span class="syllable">ji5</span>
+                <span class="syllable">hau6</span>
+                <span class="syllable">jam1</span>
+                <span class="syllable">seon3</span>
+                <span class="syllable">gaak3</span>
+                <span class="syllable">zyut6</span>
+
+            </div>
+        </div>
+
+
+        <!-- 05 -->
+
+        <div
+            class="line"
+            data-text="人如天上的明月 是不可擁有"
+        >
+
+            <div class="chinese-row">
+
+                <div class="chinese">
+                    人如天上的明月　是不可擁有
+                </div>
+
+                <button
+                    class="speak-line"
+                    onclick="speakLine(this)"
+                >
+                    🔊
+                </button>
+
+            </div>
+
+            <div class="jyutping">
+
+                <span class="syllable">jan4</span>
+                <span class="syllable">jyu4</span>
+                <span class="syllable">tin1</span>
+                <span class="syllable">soeng6</span>
+                <span class="syllable">dik1</span>
+                <span class="syllable">ming4</span>
+                <span class="syllable">jyut6</span>
+
+                <span class="separator">｜</span>
+
+                <span class="syllable">si6</span>
+                <span class="syllable">bat1</span>
+                <span class="syllable">ho2</span>
+                <span class="syllable">jung2</span>
+                <span class="syllable">jau5</span>
+
+            </div>
+        </div>
+
+
+        <!-- 06 -->
+
+        <div
+            class="line"
+            data-text="情如曲過只遺留 無可挽救再分别"
+        >
+
+            <div class="chinese-row">
+
+                <div class="chinese">
+                    情如曲過只遺留　無可挽救再分别
+                </div>
+
+                <button
+                    class="speak-line"
+                    onclick="speakLine(this)"
+                >
+                    🔊
+                </button>
+
+            </div>
+
+            <div class="jyutping">
+
+                <span class="syllable">cing4</span>
+                <span class="syllable">jyu4</span>
+                <span class="syllable">kuk1</span>
+                <span class="syllable">gwo3</span>
+                <span class="syllable">zi2</span>
+                <span class="syllable">wai4</span>
+                <span class="syllable">lau4</span>
+
+                <span class="separator">｜</span>
+
+                <span class="syllable">mou4</span>
+                <span class="syllable">ho2</span>
+                <span class="syllable">waan5</span>
+                <span class="syllable">gau3</span>
+                <span class="syllable">zoi3</span>
+                <span class="syllable">fan1</span>
+                <span class="syllable">bit6</span>
+
+            </div>
+        </div>
+
+
+        <!-- 07 -->
+
+        <div
+            class="line"
+            data-text="為何只是失望 填密我的空虚"
+        >
+
+            <div class="chinese-row">
+
+                <div class="chinese">
+                    為何只是失望　填密我的空虚
+                </div>
+
+                <button
+                    class="speak-line"
+                    onclick="speakLine(this)"
+                >
+                    🔊
+                </button>
+
+            </div>
+
+            <div class="jyutping">
+
+                <span class="syllable">wai6</span>
+                <span class="syllable">ho4</span>
+                <span class="syllable">zi2</span>
+                <span class="syllable">si6</span>
+                <span class="syllable">sat1</span>
+                <span class="syllable">mong6</span>
+
+                <span class="separator">｜</span>
+
+                <span class="syllable">tin4</span>
+                <span class="syllable">mat6</span>
+                <span class="syllable">ngo5</span>
+                <span class="syllable">dik1</span>
+                <span class="syllable">hung1</span>
+                <span class="syllable">heoi1</span>
+
+            </div>
+        </div>
+
+
+        <!-- 08 -->
+
+        <div
+            class="line"
+            data-text="這晚夜没有吻别"
+        >
+
+            <div class="chinese-row">
+
+                <div class="chinese">
+                    這晚夜没有吻别
+                </div>
+
+                <button
+                    class="speak-line"
+                    onclick="speakLine(this)"
+                >
+                    🔊
+                </button>
+
+            </div>
+
+            <div class="jyutping">
+
+                <span class="syllable">ze5</span>
+                <span class="syllable">maan5</span>
+                <span class="syllable">je6</span>
+                <span class="syllable">mut6</span>
+                <span class="syllable">jau5</span>
+                <span class="syllable">man5</span>
+                <span class="syllable">bit6</span>
+
+            </div>
+        </div>
+
+
+        <!-- 09 -->
+
+        <div
+            class="line"
+            data-text="仍在說永久 想不到是藉口"
+        >
+
+            <div class="chinese-row">
+
+                <div class="chinese">
+                    仍在說永久　想不到是藉口
+                </div>
+
+                <button
+                    class="speak-line"
+                    onclick="speakLine(this)"
+                >
+                    🔊
+                </button>
+
+            </div>
+
+            <div class="jyutping">
+
+                <span class="syllable">jing4</span>
+                <span class="syllable">zoi6</span>
+                <span class="syllable">syut3</span>
+                <span class="syllable">wing5</span>
+                <span class="syllable">gau2</span>
+
+                <span class="separator">｜</span>
+
+                <span class="syllable">soeng2</span>
+                <span class="syllable">bat1</span>
+                <span class="syllable">dou2</span>
+                <span class="syllable">si6</span>
+                <span class="syllable">ze3</span>
+                <span class="syllable">hau2</span>
+
+            </div>
+        </div>
+
+
+        <!-- 10 -->
+
+        <div
+            class="line"
+            data-text="從未意會要分手"
+        >
+
+            <div class="chinese-row">
+
+                <div class="chinese">
+                    從未意會要分手
+                </div>
+
+                <button
+                    class="speak-line"
+                    onclick="speakLine(this)"
+                >
+                    🔊
+                </button>
+
+            </div>
+
+            <div class="jyutping">
+
+                <span class="syllable">cung4</span>
+                <span class="syllable">mei6</span>
+                <span class="syllable">ji3</span>
+                <span class="syllable">wui6</span>
+                <span class="syllable">jiu3</span>
+                <span class="syllable">fan1</span>
+                <span class="syllable">sau2</span>
+
+            </div>
+        </div>
+
+
+        <!-- 11 -->
+
+        <div
+            class="line"
+            data-text="但我的心每分每刻仍然被她佔有"
+        >
+
+            <div class="chinese-row">
+
+                <div class="chinese">
+                    但我的心每分每刻仍然被她佔有
+                </div>
+
+                <button
+                    class="speak-line"
+                    onclick="speakLine(this)"
+                >
+                    🔊
+                </button>
+
+            </div>
+
+            <div class="jyutping">
+
+                <span class="syllable">daan6</span>
+                <span class="syllable">ngo5</span>
+                <span class="syllable">dik1</span>
+                <span class="syllable">sam1</span>
+                <span class="syllable">mui5</span>
+                <span class="syllable">fan1</span>
+                <span class="syllable">mui5</span>
+                <span class="syllable">hak1</span>
+                <span class="syllable">jing4</span>
+                <span class="syllable">jin4</span>
+                <span class="syllable">bei6</span>
+                <span class="syllable">taa1</span>
+                <span class="syllable">zim3</span>
+                <span class="syllable">jau5</span>
+
+            </div>
+        </div>
+
+
+        <!-- 12 -->
+
+        <div
+            class="line"
+            data-text="她似這月兒仍然是不開口"
+        >
+
+            <div class="chinese-row">
+
+                <div class="chinese">
+                    她似這月兒仍然是不開口
+                </div>
+
+                <button
+                    class="speak-line"
+                    onclick="speakLine(this)"
+                >
+                    🔊
+                </button>
+
+            </div>
+
+            <div class="jyutping">
+
+                <span class="syllable">taa1</span>
+                <span class="syllable">ci5</span>
+                <span class="syllable">ze5</span>
+                <span class="syllable">jyut6</span>
+                <span class="syllable">ji4</span>
+                <span class="syllable">jing4</span>
+                <span class="syllable">jin4</span>
+                <span class="syllable">si6</span>
+                <span class="syllable">bat1</span>
+                <span class="syllable">hoi1</span>
+                <span class="syllable">hau2</span>
+
+            </div>
+        </div>
+
+
+        <!-- 13 -->
+
+        <div
+            class="line"
+            data-text="提琴獨奏獨奏著 明月半倚深秋"
+        >
+
+            <div class="chinese-row">
+
+                <div class="chinese">
+                    提琴獨奏獨奏著　明月半倚深秋
+                </div>
+
+                <button
+                    class="speak-line"
+                    onclick="speakLine(this)"
+                >
+                    🔊
+                </button>
+
+            </div>
+
+            <div class="jyutping">
+
+                <span class="syllable">tai4</span>
+                <span class="syllable">kam4</span>
+                <span class="syllable">duk6</span>
+                <span class="syllable">zau3</span>
+                <span class="syllable">duk6</span>
+                <span class="syllable">zau3</span>
+                <span class="syllable">zoek6</span>
+
+                <span class="separator">｜</span>
+
+                <span class="syllable">ming4</span>
+                <span class="syllable">jyut6</span>
+                <span class="syllable">bun3</span>
+                <span class="syllable">ji2</span>
+                <span class="syllable">sam1</span>
+                <span class="syllable">cau1</span>
+
+            </div>
+        </div>
+
+
+        <!-- 14 -->
+
+        <div
+            class="line"
+            data-text="我的牽掛 我的渴望 直至以後"
+        >
+
+            <div class="chinese-row">
+
+                <div class="chinese">
+                    我的牽掛　我的渴望　直至以後
+                </div>
+
+                <button
+                    class="speak-line"
+                    onclick="speakLine(this)"
+                >
+                    🔊
+                </button>
+
+            </div>
+
+            <div class="jyutping">
+
+                <span class="syllable">ngo5</span>
+                <span class="syllable">dik1</span>
+                <span class="syllable">hin1</span>
+                <span class="syllable">gwaa3</span>
+
+                <span class="separator">｜</span>
+
+                <span class="syllable">ngo5</span>
+                <span class="syllable">dik1</span>
+                <span class="syllable">hot3</span>
+                <span class="syllable">mong6</span>
+
+                <span class="separator">｜</span>
+
+                <span class="syllable">zik6</span>
+                <span class="syllable">zi3</span>
+                <span class="syllable">ji5</span>
+                <span class="syllable">hau6</span>
+
+            </div>
+        </div>
+
+
+        <!-- =========================
+             REPEAT
+        ========================= -->
+
+        <div class="section-title">
+            ♫
+        </div>
+
+
+        <!-- 15 -->
+
+        <div
+            class="line"
+            data-text="仍然倚在失眠夜 望天邊星宿"
+        >
+
+            <div class="chinese-row">
+                <div class="chinese">
+                    仍然倚在失眠夜　望天邊星宿
+                </div>
+
+                <button
+                    class="speak-line"
+                    onclick="speakLine(this)"
+                >
+                    🔊
+                </button>
+            </div>
+
+            <div class="jyutping">
+
+                <span class="syllable">jing4</span>
+                <span class="syllable">jin4</span>
+                <span class="syllable">ji2</span>
+                <span class="syllable">zoi6</span>
+                <span class="syllable">sat1</span>
+                <span class="syllable">min4</span>
+                <span class="syllable">je6</span>
+
+                <span class="separator">｜</span>
+
+                <span class="syllable">mong6</span>
+                <span class="syllable">tin1</span>
+                <span class="syllable">bin1</span>
+                <span class="syllable">sing1</span>
+                <span class="syllable">sau3</span>
+
+            </div>
+        </div>
+
+
+        <!-- 16 -->
+
+        <div
+            class="line"
+            data-text="仍然聽見小提琴 如泣似訴在挑逗"
+        >
+
+            <div class="chinese-row">
+
+                <div class="chinese">
+                    仍然聽見小提琴　如泣似訴在挑逗
+                </div>
+
+                <button
+                    class="speak-line"
+                    onclick="speakLine(this)"
+                >
+                    🔊
+                </button>
+            </div>
+
+            <div class="jyutping">
+
+                <span class="syllable">jing4</span>
+                <span class="syllable">jin4</span>
+                <span class="syllable">teng1</span>
+                <span class="syllable">gin3</span>
+                <span class="syllable">siu2</span>
+                <span class="syllable">tai4</span>
+                <span class="syllable">kam4</span>
+
+                <span class="separator">｜</span>
+
+                <span class="syllable">jyu4</span>
+                <span class="syllable">jap1</span>
+                <span class="syllable">ci5</span>
+                <span class="syllable">sou3</span>
+                <span class="syllable">zoi6</span>
+                <span class="syllable">tiu1</span>
+                <span class="syllable">dau6</span>
+
+            </div>
+        </div>
+
+
+        <!-- 17 -->
+
+        <div
+            class="line"
+            data-text="為何只剩一彎月 留在我的天空"
+        >
+
+            <div class="chinese-row">
+                <div class="chinese">
+                    為何只剩一彎月　留在我的天空
+                </div>
+
+                <button
+                    class="speak-line"
+                    onclick="speakLine(this)"
+                >
+                    🔊
+                </button>
+            </div>
+
+            <div class="jyutping">
+
+                <span class="syllable">wai6</span>
+                <span class="syllable">ho4</span>
+                <span class="syllable">zi2</span>
+                <span class="syllable">sing6</span>
+                <span class="syllable">jat1</span>
+                <span class="syllable">wun1</span>
+                <span class="syllable">jyut6</span>
+
+                <span class="separator">｜</span>
+
+                <span class="syllable">lau4</span>
+                <span class="syllable">zoi6</span>
+                <span class="syllable">ngo5</span>
+                <span class="syllable">dik1</span>
+                <span class="syllable">tin1</span>
+                <span class="syllable">hung1</span>
+
+            </div>
+        </div>
+
+
+        <!-- 18 -->
+
+        <div
+            class="line"
+            data-text="這晚以後音訊隔絕"
+        >
+
+            <div class="chinese-row">
+                <div class="chinese">
+                    這晚以後音訊隔絕
+                </div>
+
+                <button
+                    class="speak-line"
+                    onclick="speakLine(this)"
+                >
+                    🔊
+                </button>
+            </div>
+
+            <div class="jyutping">
+
+                <span class="syllable">ze5</span>
+                <span class="syllable">maan5</span>
+                <span class="syllable">ji5</span>
+                <span class="syllable">hau6</span>
+                <span class="syllable">jam1</span>
+                <span class="syllable">seon3</span>
+                <span class="syllable">gaak3</span>
+                <span class="syllable">zyut6</span>
+
+            </div>
+        </div>
+
+
+        <!-- 19 -->
+
+        <div
+            class="line"
+            data-text="人如天上的明月 是不可擁有"
+        >
+
+            <div class="chinese-row">
+                <div class="chinese">
+                    人如天上的明月　是不可擁有
+                </div>
+
+                <button
+                    class="speak-line"
+                    onclick="speakLine(this)"
+                >
+                    🔊
+                </button>
+            </div>
+
+            <div class="jyutping">
+
+                <span class="syllable">jan4</span>
+                <span class="syllable">jyu4</span>
+                <span class="syllable">tin1</span>
+                <span class="syllable">soeng6</span>
+                <span class="syllable">dik1</span>
+                <span class="syllable">ming4</span>
+                <span class="syllable">jyut6</span>
+
+                <span class="separator">｜</span>
+
+                <span class="syllable">si6</span>
+                <span class="syllable">bat1</span>
+                <span class="syllable">ho2</span>
+                <span class="syllable">jung2</span>
+                <span class="syllable">jau5</span>
+
+            </div>
+        </div>
+
+
+        <!-- 20 -->
+
+        <div
+            class="line"
+            data-text="情如曲過只遺留 無可挽救再分别"
+        >
+
+            <div class="chinese-row">
+                <div class="chinese">
+                    情如曲過只遺留　無可挽救再分别
+                </div>
+
+                <button
+                    class="speak-line"
+                    onclick="speakLine(this)"
+                >
+                    🔊
+                </button>
+            </div>
+
+            <div class="jyutping">
+
+                <span class="syllable">cing4</span>
+                <span class="syllable">jyu4</span>
+                <span class="syllable">kuk1</span>
+                <span class="syllable">gwo3</span>
+                <span class="syllable">zi2</span>
+                <span class="syllable">wai4</span>
+                <span class="syllable">lau4</span>
+
+                <span class="separator">｜</span>
+
+                <span class="syllable">mou4</span>
+                <span class="syllable">ho2</span>
+                <span class="syllable">waan5</span>
+                <span class="syllable">gau3</span>
+                <span class="syllable">zoi3</span>
+                <span class="syllable">fan1</span>
+                <span class="syllable">bit6</span>
+
+            </div>
+        </div>
+
+
+        <!-- 21 -->
+
+        <div
+            class="line"
+            data-text="為何只是失望 填密我的空虚"
+        >
+
+            <div class="chinese-row">
+                <div class="chinese">
+                    為何只是失望　填密我的空虚
+                </div>
+
+                <button
+                    class="speak-line"
+                    onclick="speakLine(this)"
+                >
+                    🔊
+                </button>
+            </div>
+
+            <div class="jyutping">
+
+                <span class="syllable">wai6</span>
+                <span class="syllable">ho4</span>
+                <span class="syllable">zi2</span>
+                <span class="syllable">si6</span>
+                <span class="syllable">sat1</span>
+                <span class="syllable">mong6</span>
+
+                <span class="separator">｜</span>
+
+                <span class="syllable">tin4</span>
+                <span class="syllable">mat6</span>
+                <span class="syllable">ngo5</span>
+                <span class="syllable">dik1</span>
+                <span class="syllable">hung1</span>
+                <span class="syllable">heoi1</span>
+
+            </div>
+        </div>
+
+
+        <!-- 22 -->
+
+        <div
+            class="line"
+            data-text="這晚夜没有吻别"
+        >
+
+            <div class="chinese-row">
+                <div class="chinese">
+                    這晚夜没有吻别
+                </div>
+
+                <button
+                    class="speak-line"
+                    onclick="speakLine(this)"
+                >
+                    🔊
+                </button>
+            </div>
+
+            <div class="jyutping">
+
+                <span class="syllable">ze5</span>
+                <span class="syllable">maan5</span>
+                <span class="syllable">je6</span>
+                <span class="syllable">mut6</span>
+                <span class="syllable">jau5</span>
+                <span class="syllable">man5</span>
+                <span class="syllable">bit6</span>
+
+            </div>
+        </div>
+
+
+        <!-- 23 -->
+
+        <div
+            class="line"
+            data-text="仍在說永久 想不到是藉口"
+        >
+
+            <div class="chinese-row">
+                <div class="chinese">
+                    仍在說永久　想不到是藉口
+                </div>
+
+                <button
+                    class="speak-line"
+                    onclick="speakLine(this)"
+                >
+                    🔊
+                </button>
+            </div>
+
+            <div class="jyutping">
+
+                <span class="syllable">jing4</span>
+                <span class="syllable">zoi6</span>
+                <span class="syllable">syut3</span>
+                <span class="syllable">wing5</span>
+                <span class="syllable">gau2</span>
+
+                <span class="separator">｜</span>
+
+                <span class="syllable">soeng2</span>
+                <span class="syllable">bat1</span>
+                <span class="syllable">dou2</span>
+                <span class="syllable">si6</span>
+                <span class="syllable">ze3</span>
+                <span class="syllable">hau2</span>
+
+            </div>
+        </div>
+
+
+        <!-- 24 -->
+
+        <div
+            class="line"
+            data-text="從未意會要分手"
+        >
+
+            <div class="chinese-row">
+                <div class="chinese">
+                    從未意會要分手
+                </div>
+
+                <button
+                    class="speak-line"
+                    onclick="speakLine(this)"
+                >
+                    🔊
+                </button>
+            </div>
+
+            <div class="jyutping">
+
+                <span class="syllable">cung4</span>
+                <span class="syllable">mei6</span>
+                <span class="syllable">ji3</span>
+                <span class="syllable">wui6</span>
+                <span class="syllable">jiu3</span>
+                <span class="syllable">fan1</span>
+                <span class="syllable">sau2</span>
+
+            </div>
+        </div>
+
+
+        <!-- 25 -->
+
+        <div
+            class="line"
+            data-text="但我的心每分每刻仍然被她佔有"
+        >
+
+            <div class="chinese-row">
+                <div class="chinese">
+                    但我的心每分每刻仍然被她佔有
+                </div>
+
+                <button
+                    class="speak-line"
+                    onclick="speakLine(this)"
+                >
+                    🔊
+                </button>
+            </div>
+
+            <div class="jyutping">
+
+                <span class="syllable">daan6</span>
+                <span class="syllable">ngo5</span>
+                <span class="syllable">dik1</span>
+                <span class="syllable">sam1</span>
+                <span class="syllable">mui5</span>
+                <span class="syllable">fan1</span>
+                <span class="syllable">mui5</span>
+                <span class="syllable">hak1</span>
+                <span class="syllable">jing4</span>
+                <span class="syllable">jin4</span>
+                <span class="syllable">bei6</span>
+                <span class="syllable">taa1</span>
+                <span class="syllable">zim3</span>
+                <span class="syllable">jau5</span>
+
+            </div>
+        </div>
+
+
+        <!-- 26 -->
+
+        <div
+            class="line"
+            data-text="她似這月兒仍然是不開口"
+        >
+
+            <div class="chinese-row">
+                <div class="chinese">
+                    她似這月兒仍然是不開口
+                </div>
+
+                <button
+                    class="speak-line"
+                    onclick="speakLine(this)"
+                >
+                    🔊
+                </button>
+            </div>
+
+            <div class="jyutping">
+
+                <span class="syllable">taa1</span>
+                <span class="syllable">ci5</span>
+                <span class="syllable">ze5</span>
+                <span class="syllable">jyut6</span>
+                <span class="syllable">ji4</span>
+                <span class="syllable">jing4</span>
+                <span class="syllable">jin4</span>
+                <span class="syllable">si6</span>
+                <span class="syllable">bat1</span>
+                <span class="syllable">hoi1</span>
+                <span class="syllable">hau2</span>
+
+            </div>
+        </div>
+
+
+        <!-- 27 -->
+
+        <div
+            class="line"
+            data-text="提琴獨奏獨奏著 明月半倚深秋"
+        >
+
+            <div class="chinese-row">
+                <div class="chinese">
+                    提琴獨奏獨奏著　明月半倚深秋
+                </div>
+
+                <button
+                    class="speak-line"
+                    onclick="speakLine(this)"
+                >
+                    🔊
+                </button>
+            </div>
+
+            <div class="jyutping">
+
+                <span class="syllable">tai4</span>
+                <span class="syllable">kam4</span>
+                <span class="syllable">duk6</span>
+                <span class="syllable">zau3</span>
+                <span class="syllable">duk6</span>
+                <span class="syllable">zau3</span>
+                <span class="syllable">zoek6</span>
+
+                <span class="separator">｜</span>
+
+                <span class="syllable">ming4</span>
+                <span class="syllable">jyut6</span>
+                <span class="syllable">bun3</span>
+                <span class="syllable">ji2</span>
+                <span class="syllable">sam1</span>
+                <span class="syllable">cau1</span>
+
+            </div>
+        </div>
+
+
+        <!-- 28 -->
+
+        <div
+            class="line"
+            data-text="我的牽掛 我的渴望 直至以後"
+        >
+
+            <div class="chinese-row">
+                <div class="chinese">
+                    我的牽掛　我的渴望　直至以後
+                </div>
+
+                <button
+                    class="speak-line"
+                    onclick="speakLine(this)"
+                >
+                    🔊
+                </button>
+            </div>
+
+            <div class="jyutping">
+
+                <span class="syllable">ngo5</span>
+                <span class="syllable">dik1</span>
+                <span class="syllable">hin1</span>
+                <span class="syllable">gwaa3</span>
+
+                <span class="separator">｜</span>
+
+                <span class="syllable">ngo5</span>
+                <span class="syllable">dik1</span>
+                <span class="syllable">hot3</span>
+                <span class="syllable">mong6</span>
+
+                <span class="separator">｜</span>
+
+                <span class="syllable">zik6</span>
+                <span class="syllable">zi3</span>
+                <span class="syllable">ji5</span>
+                <span class="syllable">hau6</span>
+
+            </div>
+        </div>
+
+
+        <!-- =========================
+             FINAL
+        ========================= -->
+
+        <div
+            class="line"
+            data-text="仍在說永久 想不到是藉口"
+        >
+
+            <div class="chinese-row">
+                <div class="chinese">
+                    仍在說永久　想不到是藉口
+                </div>
+
+                <button
+                    class="speak-line"
+                    onclick="speakLine(this)"
+                >
+                    🔊
+                </button>
+            </div>
+
+            <div class="jyutping">
+
+                <span class="syllable">jing4</span>
+                <span class="syllable">zoi6</span>
+                <span class="syllable">syut3</span>
+                <span class="syllable">wing5</span>
+                <span class="syllable">gau2</span>
+
+                <span class="separator">｜</span>
+
+                <span class="syllable">soeng2</span>
+                <span class="syllable">bat1</span>
+                <span class="syllable">dou2</span>
+                <span class="syllable">si6</span>
+                <span class="syllable">ze3</span>
+                <span class="syllable">hau2</span>
+
+            </div>
+        </div>
+
+
+        <div
+            class="line"
+            data-text="從未意會要分手"
+        >
+
+            <div class="chinese-row">
+                <div class="chinese">
+                    從未意會要分手
+                </div>
+
+                <button
+                    class="speak-line"
+                    onclick="speakLine(this)"
+                >
+                    🔊
+                </button>
+            </div>
+
+            <div class="jyutping">
+
+                <span class="syllable">cung4</span>
+                <span class="syllable">mei6</span>
+                <span class="syllable">ji3</span>
+                <span class="syllable">wui6</span>
+                <span class="syllable">jiu3</span>
+                <span class="syllable">fan1</span>
+                <span class="syllable">sau2</span>
+
+            </div>
+        </div>
+
+
+        <div
+            class="line"
+            data-text="但我的心每分每刻仍然被她佔有"
+        >
+
+            <div class="chinese-row">
+                <div class="chinese">
+                    但我的心每分每刻仍然被她佔有
+                </div>
+
+                <button
+                    class="speak-line"
+                    onclick="speakLine(this)"
+                >
+                    🔊
+                </button>
+            </div>
+
+            <div class="jyutping">
+
+                <span class="syllable">daan6</span>
+                <span class="syllable">ngo5</span>
+                <span class="syllable">dik1</span>
+                <span class="syllable">sam1</span>
+                <span class="syllable">mui5</span>
+                <span class="syllable">fan1</span>
+                <span class="syllable">mui5</span>
+                <span class="syllable">hak1</span>
+                <span class="syllable">jing4</span>
+                <span class="syllable">jin4</span>
+                <span class="syllable">bei6</span>
+                <span class="syllable">taa1</span>
+                <span class="syllable">zim3</span>
+                <span class="syllable">jau5</span>
+
+            </div>
+        </div>
+
+
+        <div
+            class="line"
+            data-text="她似這月兒仍然是不開口"
+        >
+
+            <div class="chinese-row">
+                <div class="chinese">
+                    她似這月兒仍然是不開口
+                </div>
+
+                <button
+                    class="speak-line"
+                    onclick="speakLine(this)"
+                >
+                    🔊
+                </button>
+            </div>
+
+            <div class="jyutping">
+
+                <span class="syllable">taa1</span>
+                <span class="syllable">ci5</span>
+                <span class="syllable">ze5</span>
+                <span class="syllable">jyut6</span>
+                <span class="syllable">ji4</span>
+                <span class="syllable">jing4</span>
+                <span class="syllable">jin4</span>
+                <span class="syllable">si6</span>
+                <span class="syllable">bat1</span>
+                <span class="syllable">hoi1</span>
+                <span class="syllable">hau2</span>
+
+            </div>
+        </div>
+
+
+        <div
+            class="line"
+            data-text="提琴獨奏獨奏著 明月半倚深秋"
+        >
+
+            <div class="chinese-row">
+                <div class="chinese">
+                    提琴獨奏獨奏著　明月半倚深秋
+                </div>
+
+                <button
+                    class="speak-line"
+                    onclick="speakLine(this)"
+                >
+                    🔊
+                </button>
+            </div>
+
+            <div class="jyutping">
+
+                <span class="syllable">tai4</span>
+                <span class="syllable">kam4</span>
+                <span class="syllable">duk6</span>
+                <span class="syllable">zau3</span>
+                <span class="syllable">duk6</span>
+                <span class="syllable">zau3</span>
+                <span class="syllable">zoek6</span>
+
+                <span class="separator">｜</span>
+
+                <span class="syllable">ming4</span>
+                <span class="syllable">jyut6</span>
+                <span class="syllable">bun3</span>
+                <span class="syllable">ji2</span>
+                <span class="syllable">sam1</span>
+                <span class="syllable">cau1</span>
+
+            </div>
+        </div>
+
+
+        <div
+            class="line"
+            data-text="我的牽掛 我的渴望 直至以後"
+        >
+
+            <div class="chinese-row">
+                <div class="chinese">
+                    我的牽掛　我的渴望　直至以後
+                </div>
+
+                <button
+                    class="speak-line"
+                    onclick="speakLine(this)"
+                >
+                    🔊
+                </button>
+            </div>
+
+            <div class="jyutping">
+
+                <span class="syllable">ngo5</span>
+                <span class="syllable">dik1</span>
+                <span class="syllable">hin1</span>
+                <span class="syllable">gwaa3</span>
+
+                <span class="separator">｜</span>
+
+                <span class="syllable">ngo5</span>
+                <span class="syllable">dik1</span>
+                <span class="syllable">hot3</span>
+                <span class="syllable">mong6</span>
+
+                <span class="separator">｜</span>
+
+                <span class="syllable">zik6</span>
+                <span class="syllable">zi3</span>
+                <span class="syllable">ji5</span>
+                <span class="syllable">hau6</span>
+
+            </div>
+        </div>
+
+
+    </main>
+
+
+    <footer>
+        月半小夜曲 · Cantonese Learning Page
+    </footer>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   CANTONESE TTS
+===================================================== */
+
+let voices = [];
+
+const voiceSelect =
+    document.getElementById("voiceSelect");
+
+const speed =
+    document.getElementById("speed");
+
+const speedValue =
+    document.getElementById("speedValue");
+
+
+/*
+    Load available voices
+*/
+
+function loadVoices() {
+
+    voices = speechSynthesis.getVoices();
+
+    voiceSelect.innerHTML = "";
+
+    /*
+        Cantonese / Hong Kong voices
+    */
+
+    const cantoneseVoices = voices.filter(v => {
+
+        const lang = v.lang.toLowerCase();
+
+        const name = v.name.toLowerCase();
+
+        return (
+            lang === "yue-hk" ||
+            lang === "yue_hk" ||
+            lang.includes("yue") ||
+            lang.includes("zh-hk") ||
+            lang.includes("zh_hk") ||
+            name.includes("cantonese") ||
+            name.includes("hong kong")
+        );
+
+    });
+
+
+    /*
+        If Cantonese voices exist,
+        put them first.
+    */
+
+    const sorted =
+        cantoneseVoices.length > 0
+            ? cantoneseVoices
+            : voices.filter(v =>
+                v.lang.toLowerCase().includes("zh")
+            );
+
+
+    if (sorted.length === 0) {
+
+        const option =
+            document.createElement("option");
+
+        option.textContent =
+            "未找到粵語語音";
+
+        voiceSelect.appendChild(option);
+
+        return;
+    }
+
+
+    sorted.forEach((voice, index) => {
+
+        const option =
+            document.createElement("option");
+
+        option.value =
+            voices.indexOf(voice);
+
+        option.textContent =
+            `${voice.name} (${voice.lang})`;
+
+        voiceSelect.appendChild(option);
+
+    });
+
+
+    /*
+        Automatically select first Cantonese voice
+    */
+
+    voiceSelect.value =
+        voices.indexOf(sorted[0]);
+}
+
+
+/*
+    Chrome loads voices asynchronously.
+*/
+
+speechSynthesis.onvoiceschanged =
+    loadVoices;
+
+loadVoices();
+
+
+/* =====================================================
+   SPEED
+===================================================== */
+
+speed.addEventListener("input", () => {
+
+    speedValue.textContent =
+        speed.value + "×";
+
+});
+
+
+/* =====================================================
+   SPEAK TEXT
+===================================================== */
+
+function speak(text, element = null) {
+
+    speechSynthesis.cancel();
+
+    const utterance =
+        new SpeechSynthesisUtterance(text);
+
+
+    /*
+        Try to force Cantonese
+    */
+
+    utterance.lang = "yue-HK";
+
+
+    /*
+        Selected voice
+    */
+
+    const selectedIndex =
+        parseInt(voiceSelect.value);
+
+    if (!isNaN(selectedIndex)) {
+
+        const selectedVoice =
+            voices[selectedIndex];
+
+        if (selectedVoice) {
+            utterance.voice =
+                selectedVoice;
+        }
+
+    }
+
+
+    /*
+        Slow Cantonese pronunciation
+    */
+
+    utterance.rate =
+        parseFloat(speed.value);
+
+    utterance.pitch = 1;
+
+    utterance.volume = 1;
+
+
+    /*
+        Highlight current sentence
+    */
+
+    if (element) {
+
+        element.classList.add("active");
+
+        utterance.onend = () => {
+
+            element.classList.remove("active");
+
+        };
+
+    }
+
+
+    speechSynthesis.speak(utterance);
+}
+
+
+/* =====================================================
+   SPEAK WHOLE LINE
+===================================================== */
+
+function speakLine(button) {
+
+    const line =
+        button.closest(".line");
+
+    const text =
+        line.dataset.text;
+
+    speak(text, line);
+
+}
+
+
+/* =====================================================
+   SPEAK ONE JYUTPING SYLLABLE
+===================================================== */
+
+document
+    .querySelectorAll(".syllable")
+    .forEach(syllable => {
+
+        syllable.addEventListener(
+            "click",
+            function() {
+
+                const text =
+                    this.textContent.trim();
+
+                /*
+                    The browser TTS may pronounce
+                    Jyutping as English letters.
+                    
+                    Therefore this function converts
+                    Jyutping to the corresponding
+                    Chinese character where possible.
+                */
+
+                const character =
+                    jyutpingToCharacter(text);
+
+
+                /*
+                    If mapping exists,
+                    speak Chinese character.
+                    
+                    Otherwise speak the Jyutping.
+                */
+
+                speak(
+                    character || text
+                );
+
+            }
+        );
+
+    });
+
+
+/* =====================================================
+   JYUTPING → CHARACTER
+   =====================================================
+
+   A small mapping for the syllables used
+   in this song.
+
+   This allows clicking:
+
+        jing4
+
+   to pronounce:
+
+        仍
+
+   rather than reading
+   "jing four" as English.
+===================================================== */
+
+const jyutpingMap = {
+
+    "jing4": "仍",
+    "jin4": "然",
+    "ji2": "倚",
+    "zoi6": "在",
+    "sat1": "失",
+    "min4": "眠",
+    "je6": "夜",
+
+    "mong6": "望",
+    "tin1": "天",
+    "bin1": "邊",
+    "sing1": "星",
+    "sau3": "宿",
+
+    "teng1": "聽",
+    "gin3": "見",
+    "siu2": "小",
+    "tai4": "提",
+    "kam4": "琴",
+
+    "jyu4": "如",
+    "jap1": "泣",
+    "ci5": "似",
+    "sou3": "訴",
+    "tiu1": "挑",
+    "dau6": "逗",
+
+    "wai6": "為",
+    "ho4": "何",
+    "zi2": "只",
+    "sing6": "剩",
+    "jat1": "一",
+    "wun1": "彎",
+    "jyut6": "月",
+
+    "lau4": "留",
+    "ngo5": "我",
+    "dik1": "的",
+    "hung1": "空",
+
+    "ze5": "這",
+    "maan5": "晚",
+    "ji5": "以",
+    "hau6": "後",
+    "jam1": "音",
+    "seon3": "訊",
+    "gaak3": "隔",
+    "zyut6": "絕",
+
+    "jan4": "人",
+    "soeng6": "上",
+    "ming4": "明",
+    "si6": "是",
+    "bat1": "不",
+    "ho2": "可",
+    "jung2": "擁",
+    "jau5": "有",
+
+    "cing4": "情",
+    "kuk1": "曲",
+    "gwo3": "過",
+    "wai4": "遺",
+    "mou4": "無",
+    "waan5": "挽",
+    "gau3": "救",
+    "zoi3": "再",
+    "fan1": "分",
+    "bit6": "別",
+
+    "sat1": "失",
+    "mong6": "望",
+    "tin4": "填",
+    "mat6": "密",
+    "heoi1": "虛",
+
+    "mut6": "沒",
+    "man5": "吻",
+
+    "syut3": "說",
+    "wing5": "永",
+    "gau2": "久",
+    "soeng2": "想",
+    "bat1": "不",
+    "dou2": "到",
+    "ze3": "藉",
+    "hau2": "口",
+
+    "cung4": "從",
+    "mei6": "未",
+    "ji3": "意",
+    "wui6": "會",
+    "jiu3": "要",
+    "sau2": "手",
+
+    "daan6": "但",
+    "sam1": "心",
+    "mui5": "每",
+    "hak1": "刻",
+    "bei6": "被",
+    "taa1": "她",
+    "zim3": "佔",
+
+    "ji4": "兒",
+    "hoi1": "開",
+
+    "duk6": "獨",
+    "zau3": "奏",
+    "zoek6": "著",
+
+    "bun3": "半",
+    "ji2": "倚",
+    "sam1": "深",
+    "cau1": "秋",
+
+    "hin1": "牽",
+    "gwaa3": "掛",
+    "hot3": "渴",
+    "zik6": "直",
+    "zi3": "至"
+
+};
+
+
+/* =====================================================
+   JYUTPING TO CHARACTER
+===================================================== */
+
+function jyutpingToCharacter(jp) {
+
+    return jyutpingMap[jp] || null;
+
+}
+
+
+/* =====================================================
+   STOP SPEECH WHEN LEAVING PAGE
+===================================================== */
+
+window.addEventListener(
+    "beforeunload",
+    () => {
+        speechSynthesis.cancel();
+    }
+);
+
+</script>
+
+</body>
+</html>
